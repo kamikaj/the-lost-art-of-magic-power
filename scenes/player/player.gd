@@ -1,8 +1,11 @@
 extends CharacterBody2D
 
-@export var speed: float = 250.0
+
+const SPEED = 300.0
+const JUMP_VELOCITY = -400.0
+
 
 func _physics_process(_delta: float) -> void:
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	velocity = direction * speed
+	velocity = direction * SPEED
 	move_and_slide()

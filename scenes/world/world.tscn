@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bm3k3jgqermvi"]
+
+[ext_resource type="Script" uid="uid://bhw6d2pbqhye5" path="res://scenes/world/world.gd" id="1_sl2e5"]
+[ext_resource type="PackedScene" uid="uid://b7vr2c6hxosyf" path="res://scenes/player/player.tscn" id="2_1fp7r"]
+
+[node name="World" type="Node2D" unique_id=1625049480]
+script = ExtResource("1_sl2e5")
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1750458682]
+
+[node name="player" parent="." unique_id=537565622 instance=ExtResource("2_1fp7r")]
