@@ -10,7 +10,9 @@ size = Vector2(24, 24)
 motion_mode = 1
 script = ExtResource("1_dovo2")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1814900242]
+[node name="Visual" type="Node2D" parent="." unique_id=2004712499]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual" unique_id=1814900242]
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_8afob")
 

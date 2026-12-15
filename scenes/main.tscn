@@ -1,12 +1,7 @@
 [gd_scene format=3 uid="uid://c6aiwskggg3fy"]
 
-[ext_resource type="PackedScene" uid="uid://b7vr2c6hxosyf" path="res://scenes/player/player.tscn" id="1_o5qli"]
-
-[sub_resource type="TileSet" id="TileSet_sh265"]
+[ext_resource type="PackedScene" uid="uid://bqrt60pj6gju2" path="res://scenes/prologue/prologue.tscn" id="1_0wfyh"]
 
 [node name="Main" type="Node2D" unique_id=1260919110]
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=239939854]
-tile_set = SubResource("TileSet_sh265")
-
-[node name="player" parent="." unique_id=537565622 instance=ExtResource("1_o5qli")]
+[node name="Prologue" parent="." unique_id=1710202556 instance=ExtResource("1_0wfyh")]

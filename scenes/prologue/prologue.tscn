@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bqrt60pj6gju2"]
+
+[ext_resource type="Script" uid="uid://c7dnfv53ttvca" path="res://scenes/prologue/prologue.gd" id="1_8twsp"]
+[ext_resource type="PackedScene" uid="uid://b7vr2c6hxosyf" path="res://scenes/player/player.tscn" id="2_tix82"]
+
+[node name="Prologue" type="Node2D" unique_id=1710202556]
+script = ExtResource("1_8twsp")
+
+[node name="player" parent="." unique_id=537565622 instance=ExtResource("2_tix82")]
