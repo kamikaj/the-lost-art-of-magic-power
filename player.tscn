@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b7vr2c6hxosyf"]
+
+[ext_resource type="Texture2D" uid="uid://caqfjg6yf4nmn" path="res://icon.svg" id="1_4flbx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
+
+[node name="CharacterBody2" type="CharacterBody2D" unique_id=537565622]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1814900242]
+texture = ExtResource("1_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1106924673]
+shape = SubResource("RectangleShape2D_onrkg")
