@@ -13,3 +13,5 @@ extends Resource
 
 @export var enclosure: bool = false      # działa tylko, gdy gracz jest otoczony tym blokiem
 @export var heal_per_sec: float = 0.0    # leczenie gracza w środku
+
+@export var lifetime: float = 0.0   # sekundy do zniknięcia, 0 = trwały

@@ -16,6 +16,7 @@ var player: Player
 
 var _blocks: Dictionary = {}   # Vector2i -> BlockData
 var _hp: Dictionary = {}       # Vector2i -> float
+var _life: Dictionary = {}     # Vector2i -> pozostały czas życia
 var _acc: float = 0.0
 var _speed_mult: float = 1.0
 var _regen_mult: float = 1.0
@@ -40,10 +41,16 @@ func _on_placed(cell: Vector2i, id: StringName) -> void:
 		_hp[cell] = data.max_hp
 	else:
 		_hp.erase(cell)
+		
+	if data.lifetime > 0.0:
+		_life[cell] = data.lifetime
+	else:
+		_life.erase(cell)
 
 func _on_removed(cell: Vector2i) -> void:
 	_blocks.erase(cell)
 	_hp.erase(cell)
+	_life.erase(cell)
 
 # Wywołuj z potworów, gdy atakują mur
 func damage_cell(cell: Vector2i, amount: float) -> void:
@@ -55,12 +62,20 @@ func damage_cell(cell: Vector2i, amount: float) -> void:
 		EventBus.block_removed.emit(cell)
 
 func _physics_process(delta: float) -> void:
+	_expire_blocks(delta)
 	_acc += delta
 	if _acc < TICK:
 		return
 	_acc -= TICK
 	_apply_damage()
 	_apply_aura()
+
+func _expire_blocks(delta: float) -> void:
+	for cell in _life.keys():
+		_life[cell] -= delta
+		if _life[cell] <= 0.0:
+			layer.erase_cell(cell)
+			EventBus.block_removed.emit(cell)   # sprząta słowniki, nawigację i resztę
 
 func _cell_of(node: Node2D) -> Vector2i:
 	return layer.local_to_map(layer.to_local(node.global_position))

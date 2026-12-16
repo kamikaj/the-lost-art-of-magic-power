@@ -13,7 +13,7 @@ static func all() -> Array[BlockData]:
 		_list.append(_make({
 			"id": &"fire", "display_name": "Ogień",
 			"color": Color(0.90, 0.25, 0.10),
-			"cost": 2.0, "damage_per_sec": 10.0,
+			"cost": 2.0, "damage_per_sec": 10.0, "lifetime": 3.0,
 		}))
 		_list.append(_make({
 			"id": &"power", "display_name": "Koło mocy",
