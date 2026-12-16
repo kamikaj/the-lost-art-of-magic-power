@@ -134,3 +134,23 @@ func _is_enclosed_by(origin: Vector2i, id: StringName) -> bool:
 func _is_block(cell: Vector2i, id: StringName) -> bool:
 	var data: BlockData = _blocks.get(cell)
 	return data != null and data.id == id
+	
+# Trwałe bloki do zapisu (ogień pomijamy, bo znika sam)
+func export_blocks() -> Array:
+	var out: Array = []
+	for cell in _blocks:
+		var data: BlockData = _blocks[cell]
+		if data.lifetime > 0.0:
+			continue
+		out.append([cell.x, cell.y, String(data.id)])
+	return out
+
+func import_blocks(entries: Array) -> void:
+	for e in entries:
+		var cell := Vector2i(int(e[0]), int(e[1]))
+		var id := StringName(e[2])
+		var index := BlockDB.index_of(id)
+		if index == -1:
+			continue
+		layer.set_cell(cell, 0, Vector2i(index, 0))
+		EventBus.block_placed.emit(cell, id)

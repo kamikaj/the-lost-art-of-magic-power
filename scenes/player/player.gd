@@ -7,6 +7,7 @@ extends CharacterBody2D
 @export var max_hp: float = 100.0
 
 @onready var visual: Node2D = $Visual
+@onready var sprite: Sprite2D = $Visual/Sprite2D
 
 var hp: float
 var speed_multiplier: float = 1.0
@@ -16,6 +17,7 @@ var _time: float = 0.0
 var _last_position: Vector2
 var _empowered: bool = false
 var _hurt_timer: float = 0.0
+var _dead: bool = false
 
 func _ready() -> void:
 	add_to_group("player")
@@ -24,8 +26,17 @@ func _ready() -> void:
 	_last_position = global_position
 	EventBus.buffs_changed.connect(func(s: float, _m: float): speed_multiplier = s)
 	EventBus.player_health_changed.emit(roundi(hp), roundi(max_hp))
+	apply_face(SaveManager.get_face())
+	EventBus.face_changed.connect(apply_face)
+	
+func apply_face(id: StringName) -> void:
+	var face := FaceDB.get_by_id(id)
+	if face != null and face.texture != null:
+		sprite.texture = face.texture
 
 func _physics_process(delta: float) -> void:
+	if _dead:
+		return
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = direction * speed * speed_multiplier
 	if direction != Vector2.ZERO:
@@ -45,11 +56,18 @@ func _physics_process(delta: float) -> void:
 # ---------- zdrowie ----------
 
 func take_damage(amount: float) -> void:
+	if _dead:
+		return
 	hp = maxf(0.0, hp - amount)
 	_hurt_timer = 0.35
 	EventBus.player_health_changed.emit(roundi(hp), roundi(max_hp))
+	if hp <= 0.0:
+		_dead = true
+		velocity = Vector2.ZERO
+		EventBus.player_died.emit()
 
 func heal(amount: float) -> void:
+	if _dead: return
 	if hp >= max_hp:
 		return
 	hp = minf(max_hp, hp + amount)

@@ -34,3 +34,10 @@ static func _make(props: Dictionary) -> BlockData:
 	for key in props:
 		block.set(key, props[key])
 	return block
+
+static func index_of(id: StringName) -> int:
+	var list := all()
+	for i in list.size():
+		if list[i].id == id:
+			return i
+	return -1

@@ -12,3 +12,8 @@ signal enemy_died(enemy: Node)
 signal game_state_changed(new_state: int)
 
 signal buffs_changed(speed_mult: float, mana_regen_mult: float)
+
+signal player_died
+
+signal face_changed(id: StringName)
+signal save_requested
