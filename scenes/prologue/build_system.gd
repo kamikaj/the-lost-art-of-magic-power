@@ -1,21 +1,29 @@
 extends Node2D
 
 const TILE_SIZE := 16
-const RANGE_PX := 96.0   # zasięg rysowania = 6 kafelków
+const RANGE_PX := 96.0
 
-# Dane bloków. Później przeniesiemy je do zasobów .tres w data/
+# Mana
+const MAX_MANA := 100.0
+const REGEN_PER_SEC := 12.0
+const REGEN_DELAY := 1.0      # sekundy bez regeneracji po wydaniu many
+const REFUND_RATIO := 0.5     # zwrot many przy usuwaniu bloku
+
 const BLOCKS := [
-	{"id": &"wall",  "name": "Mur",          "color": Color(0.35, 0.35, 0.40), "solid": true},
-	{"id": &"fire",  "name": "Ogień",        "color": Color(0.90, 0.25, 0.10), "solid": false},
-	{"id": &"power", "name": "Koło mocy",    "color": Color(0.95, 0.78, 0.15), "solid": false},
+	{"id": &"wall",  "name": "Mur",       "color": Color(0.35, 0.35, 0.40), "solid": true,  "cost": 3.0},
+	{"id": &"fire",  "name": "Ogień",     "color": Color(0.90, 0.25, 0.10), "solid": false, "cost": 2.0},
+	{"id": &"power", "name": "Koło mocy", "color": Color(0.95, 0.78, 0.15), "solid": false, "cost": 8.0},
 ]
 
 var layer: TileMapLayer
 var player: Player
 
-
 var selected: int = 0
+var mana: float = MAX_MANA
+var _regen_timer: float = 0.0
 var _label: Label
+var _mana_bar: ProgressBar
+var _mana_text: Label
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player") as Player
@@ -28,6 +36,7 @@ func _ready() -> void:
 	layer.tile_set = _build_tileset()
 	_build_hud()
 	_update_label()
+	_set_mana(MAX_MANA)
 
 # ---------- wejście ----------
 
@@ -38,7 +47,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			selected = index
 			_update_label()
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_regenerate(delta)
 	var cell := _mouse_cell()
 	if _in_range(cell):
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
@@ -47,22 +57,46 @@ func _process(_delta: float) -> void:
 			_remove(cell)
 	queue_redraw()
 
+# ---------- mana ----------
+
+func _regenerate(delta: float) -> void:
+	if _regen_timer > 0.0:
+		_regen_timer -= delta
+		return
+	if mana < MAX_MANA:
+		_set_mana(minf(MAX_MANA, mana + REGEN_PER_SEC * delta))
+
+func _set_mana(value: float) -> void:
+	mana = value
+	_mana_bar.value = mana
+	_mana_text.text = "Mana: %d / %d" % [roundi(mana), int(MAX_MANA)]
+	EventBus.mana_changed.emit(mana, MAX_MANA)
+
+func _can_afford(block: Dictionary) -> bool:
+	return mana >= block.cost
+
 # ---------- budowanie ----------
 
 func _place(cell: Vector2i) -> void:
 	var block: Dictionary = BLOCKS[selected]
-	# Nie stawiaj muru pod graczem, żeby się nie zablokował
 	if block.solid and _cell_center(cell).distance_to(player.global_position) < TILE_SIZE * 1.2:
 		return
 	if layer.get_cell_atlas_coords(cell) == Vector2i(selected, 0):
 		return
+	if not _can_afford(block):
+		return
 	layer.set_cell(cell, 0, Vector2i(selected, 0))
+	_regen_timer = REGEN_DELAY
+	_set_mana(mana - block.cost)
 	EventBus.block_placed.emit(cell, block.id)
 
 func _remove(cell: Vector2i) -> void:
 	if layer.get_cell_source_id(cell) == -1:
 		return
+	var index := layer.get_cell_atlas_coords(cell).x
 	layer.erase_cell(cell)
+	if index >= 0 and index < BLOCKS.size():
+		_set_mana(minf(MAX_MANA, mana + BLOCKS[index].cost * REFUND_RATIO))
 	EventBus.block_removed.emit(cell)
 
 # ---------- pomocnicze ----------
@@ -76,7 +110,7 @@ func _cell_center(cell: Vector2i) -> Vector2:
 func _in_range(cell: Vector2i) -> bool:
 	return _cell_center(cell).distance_to(player.global_position) <= RANGE_PX
 
-# ---------- rysowanie podglądu ----------
+# ---------- podgląd ----------
 
 func _draw() -> void:
 	if player == null or layer == null:
@@ -87,9 +121,16 @@ func _draw() -> void:
 	var cell := _mouse_cell()
 	var pos := to_local(_cell_center(cell)) - Vector2(TILE_SIZE, TILE_SIZE) / 2.0
 	var rect := Rect2(pos, Vector2(TILE_SIZE, TILE_SIZE))
+	var block: Dictionary = BLOCKS[selected]
 	var ok := _in_range(cell)
-	var color: Color = BLOCKS[selected].color if ok else Color(0, 0, 0, 0.2)
-	color.a = 0.5
+	var color: Color
+	if not ok:
+		color = Color(0, 0, 0, 0.2)
+	elif not _can_afford(block):
+		color = Color(1, 0, 0, 0.5)   # brak many
+	else:
+		color = block.color
+		color.a = 0.5
 	draw_rect(rect, color)
 	draw_rect(rect, Color(0, 0, 0, 0.6) if ok else Color(0, 0, 0, 0.2), false, 1.0)
 
@@ -128,14 +169,32 @@ func _build_tileset() -> TileSet:
 func _build_hud() -> void:
 	var canvas := CanvasLayer.new()
 	add_child(canvas)
+
+	var box := VBoxContainer.new()
+	box.position = Vector2(8, 8)
+	canvas.add_child(box)
+
 	_label = Label.new()
-	_label.position = Vector2(8, 8)
 	_label.add_theme_color_override("font_color", Color.BLACK)
-	canvas.add_child(_label)
+	box.add_child(_label)
+
+	_mana_bar = ProgressBar.new()
+	_mana_bar.min_value = 0.0
+	_mana_bar.max_value = MAX_MANA
+	_mana_bar.show_percentage = false
+	_mana_bar.custom_minimum_size = Vector2(200, 14)
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color(0.25, 0.45, 0.95)
+	_mana_bar.add_theme_stylebox_override("fill", fill)
+	box.add_child(_mana_bar)
+
+	_mana_text = Label.new()
+	_mana_text.add_theme_color_override("font_color", Color.BLACK)
+	box.add_child(_mana_text)
 
 func _update_label() -> void:
 	var parts: PackedStringArray = []
 	for i in BLOCKS.size():
 		var mark := ">" if i == selected else " "
-		parts.append("%s[%d] %s" % [mark, i + 1, BLOCKS[i].name])
-	_label.text = "  ".join(parts) + "\nLPM: buduj   PPM: usuń"
+		parts.append("%s[%d] %s (%d)" % [mark, i + 1, BLOCKS[i].name, int(BLOCKS[i].cost)])
+	_label.text = "  ".join(parts) + "\nLPM: buduj   PPM: usuń (zwrot połowy many)"
