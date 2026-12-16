@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://di68itsmbxgn2" path="res://scenes/prologue/build_system.gd" id="3_tix82"]
 [ext_resource type="Script" uid="uid://hdekuo6ws21i" path="res://scenes/prologue/block_effects.gd" id="4_loiah"]
 [ext_resource type="Script" uid="uid://bqmy3dffvb422" path="res://scenes/prologue/training_dummy.gd" id="5_gfsru"]
+[ext_resource type="Script" uid="uid://c13m0uhn0loqy" path="res://scenes/prologue/nav_grid.gd" id="6_k4kb1"]
+[ext_resource type="Script" uid="uid://fmaex8mbp3jr" path="res://scenes/enemies/monster_spawner.gd" id="7_0d6ok"]
 
 [node name="Prologue" type="Node2D" unique_id=1710202556]
 script = ExtResource("1_8twsp")
@@ -21,3 +23,9 @@ script = ExtResource("4_loiah")
 
 [node name="Dummy" type="Node2D" parent="." unique_id=1093074977]
 script = ExtResource("5_gfsru")
+
+[node name="NavGrid" type="Node" parent="." unique_id=864522519]
+script = ExtResource("6_k4kb1")
+
+[node name="MonsterSpawner" type="Node" parent="." unique_id=1392440600]
+script = ExtResource("7_0d6ok")

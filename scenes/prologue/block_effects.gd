@@ -1,3 +1,4 @@
+class_name BlockEffects
 extends Node
 
 const TICK := 0.25
@@ -20,6 +21,7 @@ var _speed_mult: float = 1.0
 var _regen_mult: float = 1.0
 
 func _ready() -> void:
+	add_to_group("block_effects")
 	layer = get_parent().get_node_or_null("DrawLayer") as TileMapLayer
 	player = get_tree().get_first_node_in_group("player") as Player
 	if layer == null or player == null:
