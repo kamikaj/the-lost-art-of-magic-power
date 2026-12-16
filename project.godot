@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="The lost art of magic power"
-run/main_scene="uid://c6aiwskggg3fy"
+run/main_scene="uid://dmpoqxb1mxw3e"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -19,6 +19,8 @@ config/icon="res://icon.svg"
 
 EventBus="*uid://dpffu2h4u2qpn"
 GameState="*uid://3wvu2jbe25jf"
+SaveManager="*uid://2pmv52qamrgr"
+GameSettings="*uid://cidb0p1b36eet"
 
 [display]
 

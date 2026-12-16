@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b7vr2c6hxosyf"]
 
-[ext_resource type="Texture2D" uid="uid://caqfjg6yf4nmn" path="res://icon.svg" id="1_8afob"]
 [ext_resource type="Script" uid="uid://d3cms2j47ruhm" path="res://scenes/player/player.gd" id="1_dovo2"]
+[ext_resource type="Texture2D" uid="uid://7gujqiu6wgcg" path="res://assets/sprites/sunny.png" id="2_dovo2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
 size = Vector2(24, 24)
@@ -13,12 +13,12 @@ script = ExtResource("1_dovo2")
 [node name="Visual" type="Node2D" parent="." unique_id=2004712499]
 
 [node name="Sprite2D" type="Sprite2D" parent="Visual" unique_id=1814900242]
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("1_8afob")
+texture = ExtResource("2_dovo2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1106924673]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_onrkg")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1318341684]
+zoom = Vector2(1.8, 1.8)
 position_smoothing_enabled = true
