@@ -79,6 +79,8 @@ func _in_range(cell: Vector2i) -> bool:
 # ---------- rysowanie podglądu ----------
 
 func _draw() -> void:
+	if player == null or layer == null:
+		return
 	var center := to_local(player.global_position)
 	draw_arc(center, RANGE_PX, 0.0, TAU, 64, Color(0, 0, 0, 0.35), 1.5)
 
