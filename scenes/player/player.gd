@@ -12,6 +12,7 @@ var _time: float = 0.0
 var _last_position: Vector2
 
 func _ready() -> void:
+	add_to_group("player")
 	_last_position = global_position
 
 func _physics_process(delta: float) -> void:
