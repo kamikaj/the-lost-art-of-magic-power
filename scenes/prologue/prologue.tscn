@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://c7dnfv53ttvca" path="res://scenes/prologue/prologue.gd" id="1_8twsp"]
 [ext_resource type="PackedScene" uid="uid://b7vr2c6hxosyf" path="res://scenes/player/player.tscn" id="2_tix82"]
 [ext_resource type="Script" uid="uid://di68itsmbxgn2" path="res://scenes/prologue/build_system.gd" id="3_tix82"]
+[ext_resource type="Script" uid="uid://hdekuo6ws21i" path="res://scenes/prologue/block_effects.gd" id="4_loiah"]
+[ext_resource type="Script" uid="uid://bqmy3dffvb422" path="res://scenes/prologue/training_dummy.gd" id="5_gfsru"]
 
 [node name="Prologue" type="Node2D" unique_id=1710202556]
 script = ExtResource("1_8twsp")
@@ -13,3 +15,9 @@ script = ExtResource("1_8twsp")
 
 [node name="BuildSystem" type="Node2D" parent="." unique_id=530044328]
 script = ExtResource("3_tix82")
+
+[node name="BlockEffects" type="Node" parent="." unique_id=151963249]
+script = ExtResource("4_loiah")
+
+[node name="Dummy" type="Node2D" parent="." unique_id=1093074977]
+script = ExtResource("5_gfsru")

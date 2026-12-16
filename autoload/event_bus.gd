@@ -10,3 +10,5 @@ signal block_removed(cell: Vector2i)
 
 signal enemy_died(enemy: Node)
 signal game_state_changed(new_state: int)
+
+signal buffs_changed(speed_mult: float, mana_regen_mult: float)
