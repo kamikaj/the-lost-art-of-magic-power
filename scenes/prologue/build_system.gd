@@ -39,20 +39,30 @@ func _ready() -> void:
 # ---------- wejście ----------
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not _has_wand():
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
-		var index: int = event.keycode - KEY_1
-		if index >= 0 and index < blocks.size():
-			selected = index
-			_update_label()
+		if event.keycode == KEY_Q:
+			_cycle(-1)
+		elif event.keycode == KEY_R:
+			_cycle(1)
+	elif event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			_cycle(-1)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_cycle(1)
 
 func _process(delta: float) -> void:
 	_regenerate(delta)
-	var cell := _mouse_cell()
-	if _in_range(cell):
-		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-			_place(cell)
-		elif Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
-			_remove(cell)
+	var wand := _has_wand()
+	_label.visible = wand
+	if wand:
+		var cell := _mouse_cell()
+		if _in_range(cell):
+			if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+				_place(cell)
+			elif Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+				_remove(cell)
 	queue_redraw()
 
 # ---------- mana ----------
@@ -112,6 +122,8 @@ func _in_range(cell: Vector2i) -> bool:
 
 func _draw() -> void:
 	if player == null or layer == null:
+		return
+	if not _has_wand():
 		return
 	var center := to_local(player.global_position)
 	draw_arc(center, RANGE_PX, 0.0, TAU, 64, Color(0, 0, 0, 0.35), 1.5)
@@ -207,5 +219,12 @@ func _update_label() -> void:
 	var parts: PackedStringArray = []
 	for i in blocks.size():
 		var mark := ">" if i == selected else " "
-		parts.append("%s[%d] %s (%d)" % [mark, i + 1, blocks[i].display_name, int(blocks[i].cost)])
-	_label.text = "  ".join(parts) + "\nLPM: buduj   PPM: usuń (zwrot połowy many)"
+		parts.append("%s%s (%d)" % [mark, blocks[i].display_name, int(blocks[i].cost)])
+	_label.text = "  ".join(parts) + "\nKółko / Q / R: zmiana bloku   LPM: buduj   PPM: usuń"
+	
+func _has_wand() -> bool:
+	return Inventory.selected_id() == &"wand"
+
+func _cycle(direction: int) -> void:
+	selected = wrapi(selected + direction, 0, blocks.size())
+	_update_label()

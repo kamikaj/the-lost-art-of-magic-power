@@ -17,3 +17,6 @@ signal player_died
 
 signal face_changed(id: StringName)
 signal save_requested
+
+signal inventory_changed
+signal hotbar_selected(index: int)

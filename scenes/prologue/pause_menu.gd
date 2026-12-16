@@ -51,6 +51,8 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("ui_cancel") or _dead:
 		return
+	if get_tree().paused and not _open:
+		return
 	get_viewport().set_input_as_handled()
 	if not _open:
 		_open_menu()

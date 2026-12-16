@@ -21,6 +21,7 @@ EventBus="*uid://dpffu2h4u2qpn"
 GameState="*uid://3wvu2jbe25jf"
 SaveManager="*uid://2pmv52qamrgr"
 GameSettings="*uid://cidb0p1b36eet"
+Inventory="*uid://yis0ji1dy1ch"
 
 [display]
 

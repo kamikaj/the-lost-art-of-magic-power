@@ -26,11 +26,14 @@ func create_slot(slot: int) -> void:
 		"play_time": 0.0,
 	}
 	current_slot = slot
+	Inventory.reset_default()
+	data["inventory"] = Inventory.to_array()
 	save_current()
 
 func load_slot(slot: int) -> void:
 	data = get_slot_info(slot)
 	current_slot = slot
+	Inventory.from_array(data.get("inventory", []))
 
 func save_current() -> void:
 	if current_slot < 1:
@@ -50,6 +53,7 @@ func store_progress(pos: Vector2, blocks: Array) -> void:
 		return
 	data["player_pos"] = [pos.x, pos.y]
 	data["blocks"] = blocks
+	data["inventory"] = Inventory.to_array()
 	save_current()
 
 func has_progress() -> bool:

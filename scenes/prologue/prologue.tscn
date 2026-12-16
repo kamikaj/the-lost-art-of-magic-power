@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://8fjesdthsnlb" path="res://scenes/prologue/progress_saver.gd" id="8_bxlvl"]
 [ext_resource type="Script" uid="uid://d37a5fvckfbup" path="res://scenes/prologue/death_screen.gd" id="9_e24q1"]
 [ext_resource type="Script" uid="uid://bqsl4krv7f722" path="res://scenes/prologue/pause_menu.gd" id="10_e24q1"]
+[ext_resource type="Script" uid="uid://c8wvvxv7w3tm2" path="res://scenes/ui/hotbar_hud.gd" id="11_ivpce"]
+[ext_resource type="Script" uid="uid://q1oxyi5suiuu" path="res://scenes/ui/inventory_ui.gd" id="12_mas3y"]
 
 [node name="Prologue" type="Node2D" unique_id=1710202556]
 script = ExtResource("1_8twsp")
@@ -42,3 +44,9 @@ script = ExtResource("9_e24q1")
 
 [node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1374365011]
 script = ExtResource("10_e24q1")
+
+[node name="HotbarHUD" type="CanvasLayer" parent="." unique_id=1490612911]
+script = ExtResource("11_ivpce")
+
+[node name="InventoryUI" type="CanvasLayer" parent="." unique_id=1404608252]
+script = ExtResource("12_mas3y")
